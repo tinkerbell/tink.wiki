@@ -87,13 +87,6 @@ $ tink workflow create -t temp-id -r ‘{“hardware”: {“device-1”: “mac
 
 Note: This will also work if the hardware has multiple devices. 
 
-```
-tink workflow create -t temp-id  
-   Task: 
-        HW-ID:  
-	MAC/IP: 
-```
-
 ### Required changes
 *  Changes in Boots, Osie and any other Cacher data model-dependent projects (Hegel)
 *  Remove the targets CLI completely.
