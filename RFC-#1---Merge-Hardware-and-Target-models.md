@@ -43,9 +43,9 @@ The following is going to be the new structure of target:
         "id": <string>,  
         "slug": <string> 
      }
-     "instance": { ... },       // Described in below Instance table
+     "instance": { ... },      
      "custom": { 
-        "preinstalled_operating_system_version: {...},  // Described in below OperatingSystem table 
+        "preinstalled_operating_system_version: {...},  
        "private_subnets": [<string>] 
      },  
      "facility": {  
