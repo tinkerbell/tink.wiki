@@ -73,6 +73,7 @@ With the new structure, there are following it can be changed to (for example):
 ```
 worker: "{{index .device }}"
 worker: "{{index .hardware "device" }}"
+worker: "{{index .custom "anything" }}"
 ```
 
 ## Workflow 
@@ -85,6 +86,7 @@ After the removal of the target workflow will be  created with the help of hardw
 ```sh
 $ tink workflow create -t temp-id -r '{"device": "mac"}'
 $ tink workflow create -t temp-id -r '{"hardware": { "device": "mac" }}'
+$ tink workflow create -t temp-id -r '{"custom": { "anything": "mac" }}'
 ```
 
 Note: This will also work if the hardware has multiple devices. 
