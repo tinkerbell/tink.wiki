@@ -1,1 +1,7 @@
-Welcome to the tink wiki!
+# Welcome
+
+Welcome to the Wiki for tink. This space is currently used for RFC proposals.
+
+# RFCs
+[RFC #1 Merge Hardware and Target models](https://github.com/tinkerbell/tink/wiki/RFC-%231---Merge-Hardware-and-Target-models)`
+[RFC #2 New Hardware data model](https://github.com/tinkerbell/tink/wiki/RFC-%232-New-Hardware-data-model)
