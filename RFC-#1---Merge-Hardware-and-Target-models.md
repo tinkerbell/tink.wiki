@@ -102,3 +102,7 @@ Note: The above changes will be done by keeping in mind that the new data model 
 * Do we need to maintain backward compatibility?
 * Do we plan to use a new data model in Packet infra? If so, how do we plan to migrate existing cacher models to new Tinkerbell models? We would require migration utility.
 
+### Related Issues
+ - [Boots #25](https://github.com/tinkerbell/boots/issues/25) - support for new data model
+ - [Tink #60](https://github.com/tinkerbell/tink/issues/60) - unify hardware/target data model
+ - [Hegel #37](https://github.com/packethost/hegel/issues/37)
