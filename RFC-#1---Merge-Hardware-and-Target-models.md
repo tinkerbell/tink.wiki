@@ -82,7 +82,7 @@ $ tink workflow create -t temp-id -r target-id
 
 After the removal of the target workflow will be  created with the help of hardware-id as per the following command:  
 ```sh
-$ tink workflow create -t temp-id -r ‘{“hardware”: {“device-1”: “mac”, “device-2”: “mac”}}’
+$ tink workflow create -t temp-id -r ‘{“hardware”: {“device-1”: “mac/IP”, “device-2”: “mac/IP”}}’
 ```
 
 Note: This will also work if the hardware has multiple devices. 
