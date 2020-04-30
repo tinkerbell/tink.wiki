@@ -105,4 +105,4 @@ Note: The above changes will be done by keeping in mind that the new data model 
 ### Related Issues
  - [Boots #25](https://github.com/tinkerbell/boots/issues/25) - support for new data model
  - [Tink #60](https://github.com/tinkerbell/tink/issues/60) - unify hardware/target data model
- - [Hegel #37](https://github.com/packethost/hegel/issues/37)
+ - [Hegel #37](https://github.com/packethost/hegel/issues/37) - metadata to support new hardware data model
