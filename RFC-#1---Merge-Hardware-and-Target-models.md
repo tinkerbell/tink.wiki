@@ -71,7 +71,7 @@ worker: "{{index .Targets "machine1" "mac_addr"}}"
 
 With the new structure, there are following it can be changed to:  
 ```
-worker: "{{index .Hardware “device-1”}}"
+worker: "{{index .device }}"
 ```
 
 ## Workflow 
@@ -82,7 +82,7 @@ $ tink workflow create -t temp-id -r target-id
 
 After the removal of the target workflow will be  created with the help of hardware-id as per the following command:  
 ```sh
-$ tink workflow create -t temp-id -r ‘{“hardware”: {“device-1”: “mac/IP”, “device-2”: “mac/IP”}}’
+$ tink workflow create -t temp-id -r '{"device”: "mac"}'
 ```
 
 Note: This will also work if the hardware has multiple devices. 
