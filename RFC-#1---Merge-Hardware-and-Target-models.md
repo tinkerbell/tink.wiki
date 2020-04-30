@@ -69,9 +69,10 @@ Since the structure of a target has changed, the way it is consumed in a templat
 worker: "{{index .Targets "machine1" "mac_addr"}}"
 ```
 
-With the new structure, there are following it can be changed to:  
+With the new structure, there are following it can be changed to (for example):
 ```
 worker: "{{index .device }}"
+worker: "{{index .hardware "device" }}"
 ```
 
 ## Workflow 
@@ -82,7 +83,8 @@ $ tink workflow create -t temp-id -r target-id
 
 After the removal of the target workflow will be  created with the help of hardware-id as per the following command:  
 ```sh
-$ tink workflow create -t temp-id -r '{"device”: "mac"}'
+$ tink workflow create -t temp-id -r '{"device": "mac"}'
+$ tink workflow create -t temp-id -r '{"hardware": { "device": "mac" }}'
 ```
 
 Note: This will also work if the hardware has multiple devices. 
