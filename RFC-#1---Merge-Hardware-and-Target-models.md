@@ -18,7 +18,7 @@ With the new structure, there are following it can be changed to (for example):
 ```
 worker: "{{.Device}}"   // For single worker
 worker: "{{index .Hardware "device-1" }}"  // For multiple worker
-worker: "{{index .Custom "anything" }}"
+worker: "{{index .Custom "anything" }}"    // Can not be supported
 ```
 
 ## Workflow 
@@ -30,8 +30,8 @@ $ tink workflow create -t temp-id -r target-id
 After the removal of the target workflow will be  created with the help of hardware-id as per the following command:  
 ```sh
 $ tink workflow create -t temp-id -r '{"device": "mac/IP/Id"}'  // Providing single worker
-$ tink workflow create -t temp-id -r '{"hardware": {"device-1": "mac/IP/Id", "device-2": "mac/IP/Id"}}' // Providing multiple workers
-$ tink workflow create -t temp-id -r '{"custom": { "anything": "a6819fe9-67ec-4fa9-a478-95fa1e52cfdf" }}'
+$ tink workflow create -t temp-id -r '{"hardware": {"device-1": "mac/IP", "device-2": "mac/IP"}}' // Providing multiple workers
+$ tink workflow create -t temp-id -r '{"custom": { "anything": "a6819fe9-67ec-4fa9-a478-95fa1e52cfdf" }}' // Can not be supported
 ```
 
 Note: This will also work if the hardware has multiple devices. 
