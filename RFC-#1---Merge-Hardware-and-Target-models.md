@@ -31,7 +31,7 @@ $ tink workflow create -t temp-id -r '{"device-1": "mac/IP/Id"}'  // Providing s
 $ tink workflow create -t temp-id -r '{"device-1": "mac/IP", "device-2": "mac/IP"}' // Providing multiple workers
 ```
 
-Note: This will also work if the hardware has multiple devices. 
+_**Note: In the above case user can replace the keys `device-1/device-2` with any name but should be in sync with template.**_ 
 
 ### Required changes
 *  Changes in Boots, Osie and any other Cacher data model-dependent projects (Hegel)
