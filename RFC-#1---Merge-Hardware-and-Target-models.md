@@ -16,7 +16,7 @@ worker: "{{index .Targets "machine1" "mac_addr"}}"
 
 With the new structure, there are following it can be changed to (for example):
 ```
-worker: "{{index .Device }}"
+worker: "{{.Device }}"
 worker: "{{index .Hardware "device" }}"
 worker: "{{index .Custom "anything" }}"
 ```
