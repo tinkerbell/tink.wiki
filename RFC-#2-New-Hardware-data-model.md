@@ -74,6 +74,7 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
 ```
 {
    "id": "fde7c87c-d154-447e-9fce-7eb7bdec90c0",
+   "tags": [ .. ],                     // tags for the hardware, optional
    "network": [{
      "dhcp": {
        "mac": "00:00:00:00:00:00",     // MAC address for lookup
