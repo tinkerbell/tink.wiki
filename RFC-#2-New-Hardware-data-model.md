@@ -97,11 +97,11 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
          "url": "http://<url>/menu.ipxe",
          "contents": "#!ipxe\nboot"
        },
-       "bootstrapper": {
-         "kernel": "http://<url-to>/kernel",
-         "initrd": "http://<url-to>/initrd",
-         "os": "http://<url-to>/osie"
-       } 
+       "osie" : {
+         "base_url": "http://ip/path",  // default is empty, and tink uses the path that the default setup.sh script produces
+         "kernel": "vmlinuz-x86_64",    // default is empty, and tink uses the default vmlinuz name + arch
+         "initrd": "initramfs-x86_64"   // default is empty, and tink uses the default initramsfs name + arch
+       }
      }
    }],
    "default" : {
