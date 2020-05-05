@@ -74,36 +74,40 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
 ```
 {
    "id": "fde7c87c-d154-447e-9fce-7eb7bdec90c0",
-   "dhcp": { 
-     "mac": "00:00:00:00:00:00", // MAC address for lookup0
-     "ip": "172.16.1.35/31",     // IP to hand out
-     "hostname": "server001",    // hostname (optional, no default) 
-     "lease_time": 86400,        // expiration in secs (optional, default: 86400)  
-     "name_servers": [ .. ],     // DNS servers (optional, no default)
-     "time_servers": [ .. ],     // NTP servers (optional, no default)  
-     "gateway": "192.168.1.1"    // gateway address (optional? no default)
-     "arch": <string> 	         //  Architecture of machine  
-     "uefi": <bool> 
-  },
-   "netboot": {
-     "allow_pxe": <bool>,
-     "allow_workflow": <bool>,
-     "ipxe": {  
-       "url": "http://<url>/menu.ipxe",
-       "contents": "#!ipxe"
-     },
-     "bootstrapper": {
-       "kernel": "http://<url-to>/kernel",
-       "initrd": "http://<url-to>/initrd",
-       "os": "http://<url-to>/osie"
-     } 
-   }, 
+   "default" : {
+     "netboot": {
+       "allow_pxe": <bool>,
+       "allow_workflow": <bool>,
+       "ipxe": {  
+         "url": "http://<url>/menu.ipxe",
+         "contents": "#!ipxe"
+       },
+       "bootstrapper": {
+         "kernel": "http://<url-to>/kernel",
+         "initrd": "http://<url-to>/initrd",
+         "os": "http://<url-to>/osie"
+       } 
+     }
+   },
    "network": [{
      "dhcp": {
-       // any global "dhcp" settings can be overridden here 
+       "mac": "00:00:00:00:00:00",     // MAC address for lookup
+       "network": {
+         "address": "172.16.1.35",     // IP address to hand out
+         "family": 4,                  // address family
+         "cidr": 31,                   // the CIDR, must match netmask (if provided)
+         "netmask": "255.255.255.254", // the netmask, much match cidr (if provided)
+         "gateway": "192.168.1.1"      // gateway address (optional? no default)
+       },
+       "hostname": "server001",        // hostname (optional, no default) 
+       "lease_time": 86400,            // expiration in secs (optional, default: 86400)  
+       "name_servers": [ .. ],         // DNS servers (optional, no default)
+       "time_servers": [ .. ],         // NTP servers (optional, no default)  
+       "arch": <string> 	       // Architecture of machine, saved after DHCP
+       "uefi": <bool>                  // Whether this is UEFI, saved after DHCP
      }, 
      "netboot": {
-       // any global "netboot" settings can be overridden here
+       // any default "netboot" settings can be overridden here
      }
    }],
    "metadata": {  
