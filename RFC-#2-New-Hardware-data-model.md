@@ -93,11 +93,9 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
        "uefi": <bool>                  // Whether this is UEFI, saved after DHCP
      }, 
      "netboot": {
-       "allow_pxe": <bool>,
-       "allow_workflow": <bool>,
        "ipxe": {  
          "url": "http://<url>/menu.ipxe",
-         "contents": "#!ipxe"
+         "contents": "#!ipxe\nboot"
        },
        "bootstrapper": {
          "kernel": "http://<url-to>/kernel",
