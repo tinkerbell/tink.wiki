@@ -74,21 +74,6 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
 ```
 {
    "id": "fde7c87c-d154-447e-9fce-7eb7bdec90c0",
-   "default" : {
-     "netboot": {
-       "allow_pxe": <bool>,
-       "allow_workflow": <bool>,
-       "ipxe": {  
-         "url": "http://<url>/menu.ipxe",
-         "contents": "#!ipxe"
-       },
-       "bootstrapper": {
-         "kernel": "http://<url-to>/kernel",
-         "initrd": "http://<url-to>/initrd",
-         "os": "http://<url-to>/osie"
-       } 
-     }
-   },
    "network": [{
      "dhcp": {
        "mac": "00:00:00:00:00:00",     // MAC address for lookup
@@ -107,9 +92,23 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
        "uefi": <bool>                  // Whether this is UEFI, saved after DHCP
      }, 
      "netboot": {
-       // any default "netboot" settings can be overridden here
+       "allow_pxe": <bool>,
+       "allow_workflow": <bool>,
+       "ipxe": {  
+         "url": "http://<url>/menu.ipxe",
+         "contents": "#!ipxe"
+       },
+       "bootstrapper": {
+         "kernel": "http://<url-to>/kernel",
+         "initrd": "http://<url-to>/initrd",
+         "os": "http://<url-to>/osie"
+       } 
      }
    }],
+   "default" : {
+     // if there are multiple interfaces utilizing the same information
+     // under the network blocks, defaults can be specified here
+   },
    "metadata": {  
      "state" : <string> // state of the hardware 
      "bonding_mode" : <int> 
