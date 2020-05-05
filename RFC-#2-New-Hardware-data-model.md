@@ -77,7 +77,7 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
    "network": [{
      "dhcp": {
        "mac": "00:00:00:00:00:00",     // MAC address for lookup
-       "network": {
+       "ip": {
          "address": "172.16.1.35",     // IP address to hand out
          "family": 4,                  // address family
          "cidr": 31,                   // the CIDR, must match netmask (if provided)
