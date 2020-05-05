@@ -79,7 +79,7 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
        "mac": "00:00:00:00:00:00",     // MAC address for lookup
        "ip": {
          "address": "172.16.1.35",     // IP address to hand out
-         "family": 4,                  // address family
+         "family": 4,                  // address family (4 or 6), defaults to 4
          "cidr": 31,                   // the CIDR, must match netmask (if provided)
          "netmask": "255.255.255.254", // the netmask, much match cidr (if provided)
          "gateway": "192.168.1.1"      // gateway address (optional? no default)
