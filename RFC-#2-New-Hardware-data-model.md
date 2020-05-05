@@ -132,4 +132,7 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
 
 ### Questions
 1. Are `allow_pxe` and `allow_workflow` needed?
-2. Should the DHCP settings just be kept in one place (i.e., a list under `network`) instead of having a top level `dhcp` as well as one under `network`?
+   - GG: It should work by setting workflow as the default mode. However, I'm not sure if there could be a use case where we do not want the worker to PXE or boot into workflow mode.
+
+2. Should the DHCP settings just be kept in one place (i.e., a list under `network`) instead of having a top-level `dhcp` as well as one under `network`?
+   - GG: That would absolutely simplify things. 
