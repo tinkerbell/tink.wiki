@@ -75,38 +75,48 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
 {
    "id": "fde7c87c-d154-447e-9fce-7eb7bdec90c0",
    "tags": [ .. ],                     // tags for the hardware, optional
-   "network": [{
-     "dhcp": {
-       "mac": "00:00:00:00:00:00",     // MAC address for lookup
-       "ip": {
-         "address": "172.16.1.35",     // IP address to hand out
-         "family": 4,                  // address family (4 or 6), defaults to 4
-         "cidr": 31,                   // the CIDR, must match netmask (if provided)
-         "netmask": "255.255.255.254", // the netmask, much match cidr (if provided)
-         "gateway": "192.168.1.1"      // gateway address (optional? no default)
+   "network": {
+     "interfaces": [{
+       "dhcp": {
+         "mac": "00:00:00:00:00:00",     // MAC address for lookup
+         "ip": {
+           "address": "172.16.1.35",     // IP address to hand out
+           "family": 4,                  // address family (4 or 6), defaults to 4
+           "cidr": 31,                   // the CIDR, must match netmask (if provided)
+           "netmask": "255.255.255.254", // the netmask, much match cidr (if provided)
+           "gateway": "192.168.1.1"      // gateway address (optional? no default)
+         },
+         "hostname": "server001",        // hostname (optional, no default) 
+         "lease_time": 86400,            // expiration in secs (optional, default: 86400)  
+         "name_servers": [ .. ],         // DNS servers (optional, no default)
+         "time_servers": [ .. ],         // NTP servers (optional, no default)  
+         "arch": <string> 	           // Architecture of machine, saved after DHCP
+         "uefi": <bool>                  // Whether this is UEFI, saved after DHCP
+       }, 
+       "netboot": {
+         "ipxe": {  
+           "url": "http://<url>/menu.ipxe",
+           "contents": "#!ipxe\nboot"
+         },
+         "osie" : {
+           "base_url": "http://ip/path",  // default is empty, and tink uses the path that the default setup.sh script produces
+           "kernel": "vmlinuz-x86_64",    // default is empty, and tink uses the default vmlinuz name + arch
+           "initrd": "initramfs-x86_64"   // default is empty, and tink uses the default initramsfs name + arch
+         }
+       }
+     }],
+     "default" : {
+       // if there are multiple interfaces utilizing the same information
+       // under the network blocks, defaults can be specified here
+       "dhcp": {
+         "name_servers": [ .. ]
        },
-       "hostname": "server001",        // hostname (optional, no default) 
-       "lease_time": 86400,            // expiration in secs (optional, default: 86400)  
-       "name_servers": [ .. ],         // DNS servers (optional, no default)
-       "time_servers": [ .. ],         // NTP servers (optional, no default)  
-       "arch": <string> 	           // Architecture of machine, saved after DHCP
-       "uefi": <bool>                  // Whether this is UEFI, saved after DHCP
-     }, 
-     "netboot": {
-       "ipxe": {  
-         "url": "http://<url>/menu.ipxe",
-         "contents": "#!ipxe\nboot"
-       },
-       "osie" : {
-         "base_url": "http://ip/path",  // default is empty, and tink uses the path that the default setup.sh script produces
-         "kernel": "vmlinuz-x86_64",    // default is empty, and tink uses the default vmlinuz name + arch
-         "initrd": "initramfs-x86_64"   // default is empty, and tink uses the default initramsfs name + arch
+       "netboot": {
+         "osie" : {
+           "base_url": "http://ip/path"
+         }
        }
      }
-   }],
-   "default" : {
-     // if there are multiple interfaces utilizing the same information
-     // under the network blocks, defaults can be specified here
    },
    "metadata": {  
      "state" : <string> // state of the hardware 
