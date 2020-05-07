@@ -89,7 +89,7 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
        "lease_time": 86400,            // expiration in secs (optional, default: 86400)  
        "name_servers": [ .. ],         // DNS servers (optional, no default)
        "time_servers": [ .. ],         // NTP servers (optional, no default)  
-       "arch": <string> 	       // Architecture of machine, saved after DHCP
+       "arch": <string> 	           // Architecture of machine, saved after DHCP
        "uefi": <bool>                  // Whether this is UEFI, saved after DHCP
      }, 
      "netboot": {
@@ -135,4 +135,5 @@ Below is a comparison between the old (Cacher) and the proposed (Tink) data mode
    - GG: It should work by setting workflow as the default mode. However, I'm not sure if there could be a use case where we do not want the worker to PXE or boot into workflow mode.
 
 2. Should the DHCP settings just be kept in one place (i.e., a list under `network`) instead of having a top-level `dhcp` as well as one under `network`?
-   - GG: That would absolutely simplify things. 
+   - GG: That would absolutely simplify things.
+3. network should be a map of map, and default show go into network as network.defaults. The current array should be under network.interfaces.
