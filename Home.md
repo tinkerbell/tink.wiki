@@ -6,3 +6,5 @@ Welcome to the Wiki for tink. This space is currently used for RFC proposals.
 [RFC #1 Merge Hardware and Target models](https://github.com/tinkerbell/tink/wiki/RFC-%231---Merge-Hardware-and-Target-models)
 
 [RFC #2 New Hardware data model](https://github.com/tinkerbell/tink/wiki/RFC-%232-New-Hardware-data-model)
+
+[RFC #3 Kubernetes Support](https://github.com/tinkerbell/tink/wiki/RFC-%233-Kubernetes-Support)
