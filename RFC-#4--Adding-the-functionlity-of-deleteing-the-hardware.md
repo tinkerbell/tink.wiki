@@ -19,13 +19,13 @@
        `tink hardware delete <hardware-id>`
 	
    2. #### List all the hardwares present in the database: 
-         Currently there is a cli/api `tink hardware all` which provides the list of `hardware data`(in json) of all the hardwares present in the database.   
-The output of this API will be more clumpsy when more and more hardwares will be pushed/added in the database.   
-         We are planning to modify this CLI/API to list only the following three details for each hardware in a tabular format:  
+       Currently there is a cli/api `tink hardware all` which provides the list of `hardware data`(in json) of all the hardwares present in the database.   
+       The output of this API will be more clumpsy when more and more hardwares will be pushed/added in the database.   
+       We are planning to modify this CLI/API to list only the following three details for each hardware in a tabular format:  
         * `hardware-id`
         * `primary MAC address`
         * `IP address`  
-    This list will give user a bit more easy way to know which `MAC address` or `IP address` belongs to which `hardware-id`.   
+This list will give user a bit more easy way to know which `MAC address` or `IP address` belongs to which `hardware-id`.   
 Then user will get to know `hardware-id` of hardware which he wants to delete on the basis of relation of the above three items.   
 Then that `hardware-id` will be provided to following command  to delete the hardware:  
             `tink hardware delete <hardware-id>`
