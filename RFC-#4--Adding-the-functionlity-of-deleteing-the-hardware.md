@@ -21,7 +21,7 @@
    2. #### List all the hardwares present in the database: 
          Currently there is a cli/api `tink hardware all` which provides the list of `hardware data`(in json) of all the hardwares present in the database.   
 The output of this API will be more clumpsy when more and more hardwares will be pushed/added in the database.   
-         I am planning to modify this CLI/API to list only the following three details for each hardware in a tabular format:  
+         We are planning to modify this CLI/API to list only the following three details for each hardware in a tabular format:  
         * `hardware-id`
         * `primary MAC address`
         * `IP address`  
